@@ -1,0 +1,124 @@
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    height: 100vh;
+    background: url('https://images.unsplash.com/photo-1581261664727-48c49aa1dca1?auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.5s ease;
+}
+
+body.light-mode {
+    background: url('https://images.unsplash.com/photo-1557683304-673a23048d34?auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+    background-size: cover;
+}
+
+.glass {
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 20px;
+    padding: 30px;
+    width: 90%;
+    max-width: 700px;
+    box-shadow: 0 8px 32px rgba(255, 223, 0, 0.25);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    text-align: center;
+}
+
+body.light-mode .glass {
+    background: rgba(255, 255, 255, 0.8);
+    color: black;
+}
+
+h1 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+textarea {
+    width: 100%;
+    padding: 15px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+body.light-mode textarea {
+    background: rgba(0, 0, 0, 0.1);
+    color: black;
+}
+/* Instead of just body.light-mode */
+html.light-mode body {
+    background: url('https://images.unsplash.com/photo-1557683304-673a23048d34?auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+    background-size: cover;
+}
+
+html.dark-mode body {
+    background: url('https://images.unsplash.com/photo-1581261664727-48c49aa1dca1?auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+    background-size: cover;
+}
+
+
+.btn-group {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 12px 30px;
+    font-size: 16px;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+}
+
+.btn.predict:hover {
+    background: radial-gradient(circle, #1e90ff 0%, #002147 100%);
+    box-shadow: 0 0 15px #1e90ff, inset 0 0 10px #1e90ff;
+    transform: scale(1.05);
+}
+
+.btn.reset {
+    background: linear-gradient(135deg, #ff6a6a, #ffa07a);
+}
+
+
+.result {
+    margin-top: 25px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #fddb3a;
+}
+
+.theme-toggle {
+    margin-top: 20px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background-color: #fff;
+    color: #000;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+body.light-mode .theme-toggle {
+    background-color: #333;
+    color: #fff;
+}

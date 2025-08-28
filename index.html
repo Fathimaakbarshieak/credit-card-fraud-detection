@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Credit Card Fraud Detection</title>
+
+    <!-- Apply saved theme BEFORE loading CSS to avoid flicker -->
+    <script>
+        (function () {
+            const theme = localStorage.getItem("theme") || "dark-mode";
+            document.documentElement.className = theme;
+        })();
+    </script>
+
+    <!-- CSS loads after theme is set -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="glass">
+        <h1>💳 Credit Card Fraud Detection</h1>
+        <form action="/predict" method="POST">
+            <label for="features">Enter 30 feature values (comma separated):</label><br>
+            <textarea name="features" id="features" rows="4" placeholder="-1.36, -0.07, 2.53, ..."></textarea>
+            <div class="btn-group">
+                <button type="submit" class="btn predict">💡 Predict</button>
+                <button type="reset" class="btn reset">🔄 Clear</button>
+            </div>
+        </form>
+
+        {% if prediction_text %}
+            <div class="result">{{ prediction_text }}</div>
+        {% endif %}
+
+        <button class="theme-toggle" onclick="toggleTheme()">🌓 Toggle Theme</button>
+    </div>
+
+    <script>
+        // Toggle theme and save preference
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.classList.contains("dark-mode")) {
+                html.classList.remove("dark-mode");
+                html.classList.add("light-mode");
+                localStorage.setItem("theme", "light-mode");
+            } else {
+                html.classList.remove("light-mode");
+                html.classList.add("dark-mode");
+                localStorage.setItem("theme", "dark-mode");
+            }
+        }
+    </script>
+</body>
+</html>
